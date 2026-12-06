@@ -18,6 +18,7 @@
 #include "./peripherals/peripherals.controller.h"
 #include "./peripherals/sd-card/sd-card.service.h"
 #include "./rower/flywheel.service.h"
+#include "./rower/chain.service.h"
 #include "./rower/stroke.controller.h"
 #include "./rower/stroke.service.h"
 #include "./utils/EEPROM/EEPROM.service.h"
@@ -38,6 +39,7 @@ extern PowerManagerService powerManagerService;
 extern PowerManagerController powerManagerController;
 
 extern FlywheelService flywheelService;
+extern ChainService chainService;
 extern StrokeService strokeService;
 extern StrokeController strokeController;
 
@@ -55,6 +57,7 @@ extern BluetoothController bleController;
 extern PeripheralsController peripheralController;
 
 void rotationInterrupt();
+void chainInterrupt();
 
 void attachRotationInterrupt();
 void detachRotationInterrupt();

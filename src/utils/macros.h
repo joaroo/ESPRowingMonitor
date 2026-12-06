@@ -232,6 +232,18 @@ static_assert(((sizeof(SERIAL_NUMBER) - 1 == 0 ? DEFAULT_SERIAL_LENGTH : sizeof(
     #define WAKEUP_SENSOR_PIN_NUMBER GPIO_NUM_NC
 #endif
 
+#if !defined(CHAIN_SENSOR_PIN_NUMBER)
+    #define CHAIN_SENSOR_PIN_NUMBER GPIO_NUM_NC
+#endif
+
+#if !defined(CHAIN_DEBOUNCE_TIME_US)
+    #define CHAIN_DEBOUNCE_TIME_US 5'000
+#endif
+
+#if !defined(CHAIN_TRAVEL_PER_PULSE_MM)
+    #define CHAIN_TRAVEL_PER_PULSE_MM 100
+#endif
+
 #if !defined(LOG_CALIBRATION)
     #define LOG_CALIBRATION false
 #endif

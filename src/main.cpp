@@ -5,6 +5,7 @@
 // IWYU pragma: no_include "utils/power-manager/power-manager.controller.interface.h"
 
 #include <array>
+#include <cstdint>
 #include <utility>
 
 #include "esp_ota_ops.h"
@@ -46,6 +47,10 @@ void setup()
 
     peripheralController.begin();
     powerManagerController.begin();
+    if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
+    {
+        chainService.setup();
+    }
     strokeController.begin();
 
     if constexpr (Configurations::batteryPinNumber != GPIO_NUM_NC)
@@ -68,6 +73,8 @@ void setup()
 
 void loop()
 {
+    static std::uint64_t lastLoggedChainClosures = 0;
+    static unsigned long lastChainLogTime = 0;
 #if defined(SIMULATE_ROTATION)
     simulateRotation();
 #endif
@@ -80,6 +87,20 @@ void loop()
     strokeController.update();
     peripheralController.update(powerManagerController.getBatteryLevel());
     powerManagerController.update(strokeController.getLastImpulseTime(), peripheralController.isAnyDeviceConnected());
+
+    if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
+    {
+        const auto closures = chainService.getTotalClosures();
+        const auto now = millis();
+        if (closures != lastLoggedChainClosures && now - lastChainLogTime >= 250)
+        {
+            Log.traceln("chain closures: %llu, raw edges: %lu, travel: %.2f m",
+                        static_cast<unsigned long long>(closures),
+                        static_cast<unsigned long>(chainService.getRawEdges()), chainService.getTravelMetres());
+            lastLoggedChainClosures = closures;
+            lastChainLogTime = now;
+        }
+    }
 
     if (strokeController.getRawImpulseCount() != strokeController.getPreviousRawImpulseCount())
     {

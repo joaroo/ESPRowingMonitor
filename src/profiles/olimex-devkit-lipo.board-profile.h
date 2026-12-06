@@ -23,6 +23,7 @@
 #define SENSOR_PIN_NUMBER GPIO_NUM_26
 #define SENSOR_ON_SWITCH_PIN_NUMBER GPIO_NUM_NC // No sensor power switch is available
 #define WAKEUP_SENSOR_PIN_NUMBER GPIO_NUM_27
+#define CHAIN_SENSOR_PIN_NUMBER GPIO_NUM_27
 
 // Device power management settings
 #define BATTERY_PIN_NUMBER GPIO_NUM_NC

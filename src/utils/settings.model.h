@@ -12,6 +12,7 @@ namespace RowerProfile
         static constexpr float flywheelInertia = FLYWHEEL_INERTIA;
         static constexpr float sprocketRadius = SPROCKET_RADIUS / 100.0F;
         static constexpr float concept2MagicNumber = CONCEPT_2_MAGIC_NUMBER;
+        static constexpr unsigned short chainTravelPerPulseMm = CHAIN_TRAVEL_PER_PULSE_MM;
 
         // Sensor signal filter settings
         static constexpr unsigned short rotationDebounceTimeMin = ROTATION_DEBOUNCE_TIME_MIN * 1'000;

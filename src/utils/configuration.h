@@ -52,6 +52,10 @@ public:
     static constexpr gpio_num_t sensorPinNumber = SENSOR_PIN_NUMBER;
     static constexpr gpio_num_t wakeupPinNumber = WAKEUP_SENSOR_PIN_NUMBER;
     static constexpr bool hasWakeupPinNumber = wakeupPinNumber != GPIO_NUM_NC;
+    static constexpr gpio_num_t chainSensorPinNumber = CHAIN_SENSOR_PIN_NUMBER;
+    static constexpr unsigned int chainDebounceTimeUs = CHAIN_DEBOUNCE_TIME_US;
+    static_assert(chainSensorPinNumber == GPIO_NUM_NC || chainSensorPinNumber != sensorPinNumber,
+                  "Chain sensor pin must not be the flywheel sensor pin");
     static constexpr gpio_num_t sensorOnSwitchPinNumber = SENSOR_ON_SWITCH_PIN_NUMBER;
     static constexpr bool hasSensorOnSwitchPinNumber = sensorOnSwitchPinNumber != GPIO_NUM_NC;
 

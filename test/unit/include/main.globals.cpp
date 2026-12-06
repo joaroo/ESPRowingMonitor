@@ -23,6 +23,7 @@ IPowerManagerController &powerManagerController = MainTestDoubles::powerManagerC
 IStrokeController &strokeController = MainTestDoubles::strokeControllerMock.get();
 IEEPROMService &eepromService = MainTestDoubles::eepromServiceMock.get();
 IOtaUpdaterService &otaService = MainTestDoubles::otaUpdaterServiceMock.get();
+ChainService chainService;
 
 void printPrefix(Print * /*_logOutput*/, int /*logLevel*/)
 {

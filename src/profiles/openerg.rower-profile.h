@@ -15,6 +15,7 @@
 
 // Machine settings
 #define IMPULSES_PER_REVOLUTION 2 // two existing 11 mm flywheel holes (optical sensor, D-003); verify in V1
+#define CHAIN_TRAVEL_PER_PULSE_MM 100
 #define FLYWHEEL_INERTIA 0.1
 #define SPROCKET_RADIUS 1.50
 #define CONCEPT_2_MAGIC_NUMBER 2.8

@@ -22,6 +22,7 @@ struct hw_timer_t;
 enum esp_mac_type_t : unsigned char;
 
 #define FALLING 0x02
+#define CHANGE 0x03
 #define INPUT 0x01
 #define OUTPUT 0x03
 #define INPUT_PULLUP 0x05

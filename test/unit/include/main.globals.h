@@ -3,6 +3,7 @@
 #include "fakeit.hpp"
 
 #include "../../../src/peripherals/peripherals.controller.interface.h"           // IWYU pragma: keep
+#include "../../../src/rower/chain.service.h"                                     // IWYU pragma: keep
 #include "../../../src/rower/stroke.controller.interface.h"                      // IWYU pragma: keep
 #include "../../../src/utils/EEPROM/EEPROM.service.interface.h"                  // IWYU pragma: keep
 #include "../../../src/utils/configuration.h"                                    // IWYU pragma: keep
@@ -25,5 +26,6 @@ extern IPowerManagerController &powerManagerController;
 extern IStrokeController &strokeController;
 extern IEEPROMService &eepromService;
 extern IOtaUpdaterService &otaService;
+extern ChainService chainService;
 
 void printPrefix(Print *_logOutput, int logLevel);

@@ -20,6 +20,7 @@ LedService ledService;
 PowerManagerService powerManagerService(ledService);
 
 FlywheelService flywheelService;
+ChainService chainService;
 StrokeService strokeService;
 
 SdCardService sdCardService;
@@ -40,6 +41,11 @@ PowerManagerController powerManagerController(powerManagerService);
 void IRAM_ATTR rotationInterrupt()
 {
     flywheelService.processRotation(micros());
+}
+
+void IRAM_ATTR chainInterrupt()
+{
+    chainService.processEdgeFromIsr(digitalRead(Configurations::chainSensorPinNumber) == LOW, static_cast<std::uint32_t>(micros()));
 }
 
 void attachRotationInterrupt()
