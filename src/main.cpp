@@ -94,8 +94,9 @@ void loop()
         const auto now = millis();
         if (closures != lastLoggedChainClosures && now - lastChainLogTime >= 250)
         {
-            Log.traceln("chain closures: %llu, raw edges: %lu, travel: %.2f m",
-                        static_cast<unsigned long long>(closures),
+            // ArduinoLog format: %u = unsigned long, %F = double (no %llu / %lu / %.2f)
+            Log.traceln("chain closures: %u, raw edges: %u, travel: %F m",
+                        static_cast<unsigned long>(closures),
                         static_cast<unsigned long>(chainService.getRawEdges()), chainService.getTravelMetres());
             lastLoggedChainClosures = closures;
             lastChainLogTime = now;
