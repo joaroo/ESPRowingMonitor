@@ -530,7 +530,7 @@ References:
 
 ## 11) Which ESP32 boards are supported?
 
-**Short answer:** Any ESP32 development board can work but specific board profiles exist for FireBeetle 2, FireBeetle 2 S3, Lolin S3 Mini, DevKit v1, Waveshare ESP32-S3 Zero, and ESP32-S3 Super Mini. Dual-core ESP32 modules are recommended for better performance.
+**Short answer:** Any ESP32 development board can work but specific board profiles exist for FireBeetle 2, FireBeetle 2 S3, Lolin S3 Mini, DevKit v1, Waveshare ESP32-S3 Zero, ESP32-S3 Super Mini, and Olimex ESP32-DevKit-LiPo Rev.D. Dual-core ESP32 modules are recommended for better performance.
 
 What / Why / How
 
@@ -549,6 +549,7 @@ Specifically supported boards:
 | **Waveshare ESP32-S3 Zero** | Ultra-compact | AA battery powered project available. Low deep sleep current (~0.5mA). |
 | **LilyGo T-Display** | Built-in LCD | LCD not supported but board works |
 | **ESP32-S3 Super Mini** | Very compact | Higher deep sleep current (~1mA) |
+| **Olimex ESP32-DevKit-LiPo Rev.D** | Separate reed wakeup input | Battery measurement disabled |
 
 Using unsupported boards:
 

@@ -50,7 +50,7 @@ The generic board profile should work with most ESP32 boards, as it does not con
 
 ### Other already supported boards
 
-Currently there are 6 specific boards that are set up and supported:
+Currently there are 7 specific boards that are set up and supported:
 
 1. FireBeetle 2 ESP32-E
 2. FireBeetle 2 ESP32-S3 (N4)
@@ -58,6 +58,7 @@ Currently there are 6 specific boards that are set up and supported:
 4. Lolin S3 mini
 5. Waveshare ESP32-S3 Zero
 6. ESP32-S3 Super Mini
+7. Olimex ESP32-DevKit-LiPo Rev.D
 
 The FireBeetle 2 ESP32-E board takes advantage of its internal connection between the battery and the ADC pin to measure battery level without additional circuitry, and its RGB LED can be used to indicate the measured battery level. It also uses features such as a digital switch for the hall sensor power so battery consumption in deep sleep is minimal. To wake the device up, a separate wakeup interrupt can be configured, for example using a reed switch on the handle chain sprocket. These settings can be enabled in the board profile. Please refer to the [Settings](./settings.md) page.
 
