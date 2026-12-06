@@ -9,7 +9,9 @@
 
 // NOLINTBEGIN(cppcoreguidelines-macro-usage)
 
-#define DEFAULT_CPS_LOGGING_LEVEL ArduinoLogLevel::LogLevelSilent
+#if !defined(DEFAULT_CPS_LOGGING_LEVEL)
+    #define DEFAULT_CPS_LOGGING_LEVEL ArduinoLogLevel::LogLevelSilent
+#endif
 #define DEFAULT_BLE_SERVICE BleServiceFlag::CpsService
 #define ENABLE_BLUETOOTH_DELTA_TIME_LOGGING true
 
