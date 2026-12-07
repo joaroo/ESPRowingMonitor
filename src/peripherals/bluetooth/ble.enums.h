@@ -304,6 +304,7 @@ public:
     static constexpr std::string_view extendedMetricsUuid = "808a0d51-efae-4f0c-b2e0-48bc180d65c3";
     static constexpr std::string_view handleForcesUuid = "3d9c2760-cf91-41ee-87e9-fd99d5f129a4";
     static constexpr std::string_view deltaTimesUuid = "ae5d11ea-62f6-4789-b809-6fc93fee92b9";
+    static constexpr std::string_view chainMetricsUuid = "6d2f6f9a-3c72-4d8e-9b1a-5e7c2f0a1846";
 
     static constexpr std::string_view otaServiceUuid = "ed249319-32c3-4e9f-83d7-7bb5aa5d5d4b";
     static constexpr std::string_view otaRxUuid = "fbac1540-698b-40ff-a34e-f39e5b78d1cf";

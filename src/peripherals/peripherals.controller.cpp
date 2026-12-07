@@ -122,6 +122,11 @@ void PeripheralsController::updateDeltaTime(const unsigned long deltaTime)
     }
 }
 
+void PeripheralsController::updateChainMetrics(const ChainMetricsModel::Data &data)
+{
+    bluetoothController.notifyChainMetrics(data);
+}
+
 void PeripheralsController::updateData(const RowingDataModels::RowingMetrics &data)
 {
     bluetoothController.notifyNewMetrics(data);

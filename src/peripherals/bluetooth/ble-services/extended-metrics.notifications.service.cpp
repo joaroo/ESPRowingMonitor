@@ -80,6 +80,27 @@ void ExtendedMetricBleService::broadcastExtendedMetrics(const Configurations::pr
         0);
 }
 
+void ExtendedMetricBleService::updateChainMetrics(const std::array<unsigned char, 12> &payload, const bool notify)
+{
+    ASSERT_SETUP_CALLED(chainMetricsParams.characteristic);
+    chainMetricsParams.characteristic->setValue(payload.data(), payload.size());
+    if (!notify)
+    {
+        return;
+    }
+    const auto coreStackSize = 2'368U;
+    xTaskCreatePinnedToCore(ExtendedMetricBleService::ChainMetricsParams::task, "notifyChainMetrics", coreStackSize, &chainMetricsParams, 1, nullptr, 0);
+}
+
+void ExtendedMetricBleService::ChainMetricsParams::task(void *parameters)
+{
+    {
+        const auto *const params = static_cast<const ExtendedMetricBleService::ChainMetricsParams *>(parameters);
+        params->characteristic->notify();
+    }
+    vTaskDelete(nullptr);
+}
+
 void ExtendedMetricBleService::ExtendedMetricsParams::task(void *parameters)
 {
     {

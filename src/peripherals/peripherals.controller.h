@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "../utils/settings.model.h"
+#include "./bluetooth/chain-metrics.model.h"
 #include "./peripherals.controller.interface.h"
 
 using std::vector;
@@ -38,5 +39,6 @@ public:
     void notifyBattery(unsigned char batteryLevel) override;
     void updateData(const RowingDataModels::RowingMetrics &data) override;
     void updateDeltaTime(unsigned long deltaTime) override;
+    void updateChainMetrics(const ChainMetricsModel::Data &data) override;
     bool isAnyDeviceConnected() override;
 };

@@ -11,6 +11,7 @@
 
 #include "../ble.enums.h"
 #include "../callbacks/subscription-manager.callbacks.h"
+#include "../../../utils/configuration.h"
 
 using std::vector;
 
@@ -26,6 +27,12 @@ NimBLEService *ExtendedMetricBleService::setup(NimBLEServer *const server)
 
     extendedMetricsParams.characteristic = extendedMetricsService->createCharacteristic(std::string{CommonBleFlags::extendedMetricsUuid}, NIMBLE_PROPERTY::NOTIFY);
     extendedMetricsParams.characteristic->setCallbacks(&extendedMetricsParams.callbacks);
+
+    if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
+    {
+        chainMetricsParams.characteristic = extendedMetricsService->createCharacteristic(std::string{CommonBleFlags::chainMetricsUuid}, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY);
+        chainMetricsParams.characteristic->setCallbacks(&chainMetricsParams.callbacks);
+    }
 
     return extendedMetricsService;
 }
@@ -43,6 +50,11 @@ const vector<unsigned char> &ExtendedMetricBleService::getDeltaTimesClientIds() 
 const vector<unsigned char> &ExtendedMetricBleService::getExtendedMetricsClientIds() const
 {
     return extendedMetricsParams.callbacks.getClientIds();
+}
+
+const vector<unsigned char> &ExtendedMetricBleService::getChainMetricsClientIds() const
+{
+    return chainMetricsParams.callbacks.getClientIds();
 }
 
 unsigned short ExtendedMetricBleService::calculateMtu(const std::vector<unsigned char> &clientIds) const

@@ -23,6 +23,7 @@
 #endif
 
 #include "./utils/configuration.h"
+#include "./utils/settings.model.h"
 #include "./utils/wifi-log/wifi-log.h"
 
 namespace
@@ -109,6 +110,12 @@ void loop()
     if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
     {
         const auto closures = chainService.getTotalClosures();
+        peripheralController.updateChainMetrics({
+            .totalClosures = closures,
+            .travelPerClosureMm = RowerProfile::Defaults::chainTravelPerPulseMm,
+            .lastIntervalUs = chainService.getLastIntervalUs(),
+            .elapsedSinceClosureUs = closures == 0 ? 0 : static_cast<std::uint32_t>(micros() - chainService.getLastClosureTimeUs()),
+        });
         const auto now = millis();
         if (closures != lastLoggedChainClosures && now - lastChainLogTime >= 250)
         {

@@ -35,6 +35,8 @@ class BluetoothController final : public IBluetoothController
 
     unsigned int lastMetricsBroadcastTime = 0UL;
     unsigned int lastDeltaTimesBroadcastTime = 0UL;
+    std::uint64_t lastChainMetricsClosures = 0;
+    unsigned int lastChainMetricsBroadcastTime = 0UL;
 
     BleMetricsModel::BleMetricsData bleData = {};
 
@@ -57,6 +59,7 @@ public:
     void notifyBattery(unsigned char batteryLevel) const override;
     void notifyNewDeltaTime(unsigned long deltaTime) override;
     void notifyNewMetrics(const RowingDataModels::RowingMetrics &data) override;
+    void notifyChainMetrics(const ChainMetricsModel::Data &data) override;
 
     bool isAnyDeviceConnected() override;
 };

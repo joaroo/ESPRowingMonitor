@@ -272,6 +272,22 @@ void BluetoothController::notifyNewMetrics(const RowingDataModels::RowingMetrics
     lastMetricsBroadcastTime = millis();
 }
 
+void BluetoothController::notifyChainMetrics(const ChainMetricsModel::Data &data)
+{
+    if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
+    {
+        const auto &clientIds = extendedMetricsBleService.getChainMetricsClientIds();
+        const auto now = millis();
+        const auto shouldNotify = !clientIds.empty() && ChainMetricsModel::shouldNotify(data.totalClosures, lastChainMetricsClosures, now, lastChainMetricsBroadcastTime);
+        extendedMetricsBleService.updateChainMetrics(ChainMetricsModel::encode(data), shouldNotify);
+        if (shouldNotify)
+        {
+            lastChainMetricsClosures = data.totalClosures;
+            lastChainMetricsBroadcastTime = now;
+        }
+    }
+}
+
 void BluetoothController::flushBleDeltaTimes(const unsigned short mtu = 512U)
 {
     extendedMetricsBleService.broadcastDeltaTimes(bleDeltaTimes);

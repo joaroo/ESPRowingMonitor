@@ -1,5 +1,7 @@
 #pragma once
 
+#include "./bluetooth/chain-metrics.model.h"
+
 namespace RowingDataModels
 {
     struct RowingMetrics;
@@ -16,5 +18,6 @@ public:
     virtual void notifyBattery(unsigned char batteryLevel) = 0;
     virtual void updateData(const RowingDataModels::RowingMetrics &data) = 0;
     virtual void updateDeltaTime(unsigned long deltaTime) = 0;
+    virtual void updateChainMetrics(const ChainMetricsModel::Data &data) = 0;
     virtual bool isAnyDeviceConnected() = 0;
 };

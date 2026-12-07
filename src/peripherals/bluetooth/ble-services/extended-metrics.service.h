@@ -1,6 +1,7 @@
 // IWYU pragma: no_include <format>
 #pragma once
 
+#include <array>
 #include <vector>
 
 #include "../../../utils/configuration.h"
@@ -49,16 +50,25 @@ class ExtendedMetricBleService final : public IExtendedMetricBleService
 
     } deltaTimesParams;
 
+    struct ChainMetricsParams
+    {
+        NimBLECharacteristic *characteristic = nullptr;
+        SubscriptionManagerCallbacks callbacks;
+        static void task(void *parameters);
+    } chainMetricsParams;
+
 public:
     NimBLEService *setup(NimBLEServer *server) override;
 
     [[nodiscard]] const vector<unsigned char> &getHandleForcesClientIds() const override;
     [[nodiscard]] const vector<unsigned char> &getDeltaTimesClientIds() const override;
     [[nodiscard]] const vector<unsigned char> &getExtendedMetricsClientIds() const override;
+    [[nodiscard]] const vector<unsigned char> &getChainMetricsClientIds() const override;
 
     [[nodiscard]] unsigned short calculateMtu(const std::vector<unsigned char> &clientIds) const override;
 
     void broadcastHandleForces(const std::vector<float> &handleForces) override;
     void broadcastDeltaTimes(const std::vector<unsigned long> &deltaTimes) override;
     void broadcastExtendedMetrics(Configurations::precision avgStrokePower, unsigned int recoveryDuration, unsigned int driveDuration, Configurations::precision dragCoefficient) override;
+    void updateChainMetrics(const std::array<unsigned char, 12> &payload, bool notify) override;
 };

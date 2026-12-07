@@ -8,7 +8,20 @@ In addition to the standard profiles, three custom BLE services are available th
 
 ## Extended Metrics Service
 
-This Service currently contains three characteristics:
+This Service currently contains three characteristics, plus Chain Metrics when chain sensor support is compiled in:
+
+```text
+Chain Metrics (UUID: 6d2f6f9a-3c72-4d8e-9b1a-5e7c2f0a1846)
+```
+
+Uses Read and Notify to expose chain/handle travel metrics when the firmware is compiled with a chain sensor. The fixed 12-byte value is little endian:
+
+- Bytes 0-3: total closures (unsigned 32-bit, saturates at 4,294,967,295)
+- Bytes 4-7: total travel (unsigned 32-bit millimetres, closures multiplied by the configured travel per pulse, saturates at 4,294,967,295)
+- Bytes 8-9: interval between the last two closures in milliseconds (unsigned 16-bit, saturates at 65,535; zero if there has been no closure)
+- Bytes 10-11: seconds since the last closure (unsigned 16-bit, saturates at 65,535; 65,535 if there has been no closure)
+
+Notifications are sent when the closure count changes, no more often than once every 250 milliseconds, and only while a client is subscribed.
 
 ```text
 Extended Metrics (UUID: 808a0d51-efae-4f0c-b2e0-48bc180d65c3)

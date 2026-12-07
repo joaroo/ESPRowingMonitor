@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <vector>
 
 #include "NimBLEDevice.h"
@@ -19,10 +20,12 @@ public:
     [[nodiscard]] virtual const vector<unsigned char> &getHandleForcesClientIds() const = 0;
     [[nodiscard]] virtual const vector<unsigned char> &getDeltaTimesClientIds() const = 0;
     [[nodiscard]] virtual const vector<unsigned char> &getExtendedMetricsClientIds() const = 0;
+    [[nodiscard]] virtual const vector<unsigned char> &getChainMetricsClientIds() const = 0;
 
     [[nodiscard]] virtual unsigned short calculateMtu(const std::vector<unsigned char> &clientIds) const = 0;
 
     virtual void broadcastHandleForces(const std::vector<float> &handleForces) = 0;
     virtual void broadcastDeltaTimes(const std::vector<unsigned long> &deltaTimes) = 0;
     virtual void broadcastExtendedMetrics(Configurations::precision avgStrokePower, unsigned int recoveryDuration, unsigned int driveDuration, Configurations::precision dragCoefficient) = 0;
+    virtual void updateChainMetrics(const std::array<unsigned char, 12> &payload, bool notify) = 0;
 };
