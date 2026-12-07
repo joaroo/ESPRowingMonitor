@@ -28,5 +28,8 @@ public:
     [[nodiscard]] std::uint32_t getLastClosureTimeUs() const;
     [[nodiscard]] std::uint32_t getLastIntervalUs() const;
     [[nodiscard]] double getTravelMetres() const;
+    // Most recent of otherActivityTime and the last accepted closure (micros, wrap-safe); used so chain movement
+    // also keeps the device awake. Returns otherActivityTime when no closure has been accepted yet.
+    [[nodiscard]] std::uint32_t getLatestActivityTime(std::uint32_t now, std::uint32_t otherActivityTime) const;
     void reset();
 };

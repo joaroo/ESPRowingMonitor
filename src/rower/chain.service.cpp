@@ -101,6 +101,21 @@ double ChainService::getTravelMetres() const
     return static_cast<double>(getTotalClosures()) * RowerProfile::Defaults::chainTravelPerPulseMm / 1'000.0;
 }
 
+std::uint32_t ChainService::getLatestActivityTime(const std::uint32_t now, const std::uint32_t otherActivityTime) const
+{
+    portENTER_CRITICAL(&mux);
+    const auto hasClosure = hasAcceptedClosure;
+    const auto closureTime = lastClosureTimeUs;
+    portEXIT_CRITICAL(&mux);
+
+    if (!hasClosure || now - closureTime >= now - otherActivityTime)
+    {
+        return otherActivityTime;
+    }
+
+    return closureTime;
+}
+
 void ChainService::reset()
 {
     portENTER_CRITICAL(&mux);

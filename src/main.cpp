@@ -97,7 +97,14 @@ void loop()
 
     strokeController.update();
     peripheralController.update(powerManagerController.getBatteryLevel());
-    powerManagerController.update(strokeController.getLastImpulseTime(), peripheralController.isAnyDeviceConnected());
+    auto lastActivityTime = strokeController.getLastImpulseTime();
+    if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
+    {
+        // chain (handle) movement also counts as activity, so the device stays awake without flywheel impulses
+        lastActivityTime = chainService.getLatestActivityTime(static_cast<std::uint32_t>(micros()),
+                                                              static_cast<std::uint32_t>(lastActivityTime));
+    }
+    powerManagerController.update(lastActivityTime, peripheralController.isAnyDeviceConnected());
 
     if constexpr (Configurations::chainSensorPinNumber != GPIO_NUM_NC)
     {

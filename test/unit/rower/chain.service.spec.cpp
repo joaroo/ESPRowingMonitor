@@ -57,6 +57,27 @@ TEST_CASE("ChainService", "[rower]")
         REQUIRE(service.getTravelMetres() == 0.2);
     }
 
+    SECTION("latest activity time prefers the more recent of flywheel impulse and chain closure")
+    {
+        ChainService service;
+
+        REQUIRE(service.getLatestActivityTime(50'000, 1'000) == 1'000);
+
+        service.processEdge(true, 20'000);
+        REQUIRE(service.getLatestActivityTime(50'000, 1'000) == 20'000);
+        REQUIRE(service.getLatestActivityTime(50'000, 30'000) == 30'000);
+
+        constexpr auto beforeWrap = std::numeric_limits<std::uint32_t>::max() - 1'000;
+        ChainService afterWrap;
+        afterWrap.processEdge(true, 3'000);
+        REQUIRE(afterWrap.getLatestActivityTime(5'000, beforeWrap) == 3'000);
+
+        ChainService wrapped;
+        wrapped.processEdge(true, beforeWrap);
+        REQUIRE(wrapped.getLatestActivityTime(5'000, 4'000) == 4'000);
+        REQUIRE(wrapped.getLatestActivityTime(5'000, beforeWrap - 10) == beforeWrap);
+    }
+
     SECTION("reset clears count, edge and timing state")
     {
         ChainService service;
