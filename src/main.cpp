@@ -23,10 +23,14 @@
 #endif
 
 #include "./utils/configuration.h"
+#include "./utils/wifi-log/wifi-log.h"
 
 namespace
 {
     unsigned long lastUpdateTime = 0UL;
+#if defined(OPENERG_WIFI_LOG)
+    WifiLog wifiLog;
+#endif
 }
 
 void setup()
@@ -41,6 +45,10 @@ void setup()
 
     Log.begin(Configurations::defaultLogLevel, &Serial, true);
     Log.setPrefix(printPrefix);
+#if defined(OPENERG_WIFI_LOG)
+    wifiLog.begin();
+    Log.addHandler(&wifiLog);
+#endif
 
     eepromService.setup();
     Log.setLevel(eepromService.getLogLevel());
@@ -73,6 +81,9 @@ void setup()
 
 void loop()
 {
+#if defined(OPENERG_WIFI_LOG)
+    wifiLog.update();
+#endif
     static std::uint64_t lastLoggedChainClosures = 0;
     static unsigned long lastChainLogTime = 0;
 #if defined(SIMULATE_ROTATION)

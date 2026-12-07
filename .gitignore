@@ -90,6 +90,7 @@ data
 !CMakeLists.txt
 wifi-config.ini
 src/custom.settings.h
+src/wifi-log.secrets.h
 src/profiles/*
 !test/calibration/**/*
 test/calibration/**/output/*
